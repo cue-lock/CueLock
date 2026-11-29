@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CueLock Privacy Policy</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 780px; margin: 0 auto; padding: 32px 20px 64px; line-height: 1.65; }
+    h1 { font-size: 28px; margin-bottom: 6px; }
+    h2 { font-size: 18px; margin-top: 28px; }
+    .meta { color: #666; font-size: 14px; margin-bottom: 24px; }
+    .card { border: 1px solid rgba(128,128,128,0.22); border-radius: 14px; padding: 16px 18px; margin: 14px 0; }
+    ul { padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <h1>CueLock Privacy Policy</h1>
+  <p class="meta">Effective Date: November 2026 · Independent Developer (Zero-Server, Local-First Edition)</p>
+
+  <div class="card">
+    <h2>1. Zero-Server &amp; 100% On-Device Encryption</h2>
+    <p>CueLock is developed and maintained by an independent developer with a strict zero-login, zero-cloud architecture. All records you store—including IDs, bank cards, invoices, credentials, notes, photos, and chat history—are encrypted locally on your device using AES-256-GCM / SQLCipher backed by OS hardware key storage (Apple Keychain / Android Keystore). The developer operates no remote vault servers and cannot access, read, recover, or sell your personal records.</p>
+  </div>
+
+  <div class="card">
+    <h2>2. Device Permissions</h2>
+    <ul>
+      <li><strong>Camera &amp; Photos:</strong> Accessed only when you capture or select an image to archive. EXIF location/device metadata is stripped locally before encryption, and images are never exported to your system gallery unless you tap "Save to Photos".</li>
+      <li><strong>Microphone (Voice Input):</strong> Used only while holding to speak. Audio is held transiently in memory/ephemeral storage to transcribe via your configured AI provider and immediately discarded.</li>
+      <li><strong>Biometrics (Face ID / Touch ID / Fingerprint):</strong> Verified solely by Apple LocalAuthentication or Android BiometricPrompt; biometric templates never leave the OS secure enclave.</li>
+      <li><strong>Clipboard:</strong> Sensitive fields copied to clipboard are automatically scheduled for clearing after 60 seconds where supported by the OS.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>3. Bring Your Own Key (BYOK) &amp; Third-Party AI Providers</h2>
+    <p>When you configure your own API key (Google Gemini, Groq, OpenAI, Anthropic, OpenRouter, xAI, DeepSeek, or a custom/local Ollama URL), AI structuring, vision, and speech-to-text requests are transmitted directly from your device to the provider you chose, governed by that provider's own privacy policy. Your API keys remain encrypted exclusively in hardware-backed Keychain / Keystore, and local secret redaction (<code>{{VAULT_SECRET_N}}</code>) is enabled by default before cloud retrieval requests.</p>
+  </div>
+
+  <div class="card">
+    <h2>4. Subscriptions, Payments &amp; Zero Ad Tracking</h2>
+    <p>All payments are processed exclusively by Apple App Store or Google Play. To verify Pro entitlements and support "Restore Purchases" without user accounts, the app integrates the RevenueCat SDK using only an anonymous app-scoped identifier and store purchase receipts. We do not include advertising SDKs, do not collect IDFA/AD_ID, and do not track you across apps or websites.</p>
+  </div>
+
+  <div class="card">
+    <h2>5. Global Regional Privacy Compliance (GDPR, UK GDPR, CCPA/CPRA, APPI, PIPA)</h2>
+    <ul>
+      <li><strong>EU / EEA &amp; UK (GDPR / UK GDPR):</strong> Because your vault stays exclusively on your device, you directly exercise access, rectification, erasure, and portability (via encrypted <code>.cuelock</code> export or deleting records / uninstalling the app).</li>
+      <li><strong>United States (California CCPA/CPRA &amp; State Laws):</strong> We do not sell personal information, do not share personal information for cross-context behavioral advertising, and do not collect sensitive personal information on developer servers.</li>
+      <li><strong>Japan (APPI) &amp; South Korea (PIPA):</strong> External AI transmissions occur strictly to user-configured endpoints; the developer maintains no remote user database.</li>
+      <li><strong>Children's Privacy (COPPA / GDPR-K):</strong> This app is not directed to children under 13 (or under 16 where applicable in the EEA), and we do not knowingly collect children's personal data.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>6. Data Retention, Deletion &amp; Contact</h2>
+    <p>Delete individual records, clear chat history, or uninstall the app at any time to permanently erase local data. For support or privacy inquiries, please contact the developer via the support email listed on our App Store or Google Play store listing (replace with your support email before publishing).</p>
+  </div>
+</body>
+</html>

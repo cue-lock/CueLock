@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CueLock — Zero-Cloud Private AI Vault</title>
+  <style>
+    :root {
+      --bg: #f7f7fd;
+      --card: #ffffff;
+      --ink: #12111d;
+      --muted: #65637a;
+      --brand: #635bff;
+      --brand-2: #8a64ff;
+      --border: rgba(99, 91, 255, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, rgba(99,91,255,0.12), transparent 42%), var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 56px 24px 72px; }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(99, 91, 255, 0.12);
+      color: var(--brand);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 660px; margin-bottom: 36px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-bottom: 40px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 10px 30px rgba(18, 17, 29, 0.04);
+    }
+    .card h3 { font-size: 17px; margin-bottom: 8px; }
+    .card p { font-size: 14.5px; color: var(--muted); }
+    .support {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+    .support h2 { font-size: 22px; margin-bottom: 12px; }
+    .support p { color: var(--muted); margin-bottom: 12px; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+    .btn {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; }
+    .btn-secondary { background: rgba(99, 91, 255, 0.10); color: var(--brand); }
+    footer { color: var(--muted); font-size: 13px; margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="badge">CueLock · Zero-Cloud Private AI Vault</span>
+    <h1>Drop anything once.<br />Retrieve it instantly — 100% private.</h1>
+    <p class="lead">
+      More than IDs &amp; passwords — CueLock organizes friends' mailing addresses, door PINs, parking spots, appliance models, Wi-Fi codes, bank cards, passports, and tax IDs inside an on-device AES-256 encrypted vault. Drop once, retrieve anytime — zero accounts, zero cloud servers.
+    </p>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Every Life Snippet &amp; Document</h3>
+        <p>Save a friend's shipping address, gate code, or quick memo just as easily as a passport or bank card. Multimodal AI extracts structured, one-tap copyable fields automatically.</p>
+      </div>
+      <div class="card">
+        <h3>Zero-Login &amp; Zero-Cloud</h3>
+        <p>All records and photos stay encrypted on your device (AES-256-GCM + Apple Keychain). Sensitive values are redacted locally before cloud queries.</p>
+      </div>
+      <div class="card">
+        <h3>Bring Your Own AI (BYOK)</h3>
+        <p>Connect directly to DeepSeek, Gemini, Groq, OpenAI, Claude, OpenRouter, or self-hosted Ollama over LAN — pay only your provider's API rate.</p>
+      </div>
+      <div class="card">
+        <h3>Offline Access Forever</h3>
+        <p>Already stored items remain permanently viewable, searchable offline, copyable, and exportable via encrypted <code>.cuelock</code> cross-platform backups.</p>
+      </div>
+    </section>
+
+    <section class="support" id="support">
+      <h2>Support &amp; FAQ</h2>
+      <p><strong>Need help configuring an AI model or restoring a purchase?</strong></p>
+      <p>
+        • <strong>Restore Pro Subscription:</strong> Open CueLock → Settings → CueLock Pro → Tap <em>Restore Purchases</em>.<br />
+        • <strong>AI Model Setup:</strong> Open Settings → AI Models → Add or select a provider (Groq, Gemini, DeepSeek, OpenAI, Anthropic, or Ollama) and tap <em>Test Connection</em>.<br />
+        • <strong>Encrypted Device Migration:</strong> Export a passphrase-protected <code>.cuelock</code> backup in Settings and import it on iOS or Android.
+      </p>
+      <p><strong>Contact Developer:</strong> Replace <code>2384449327@qq.com</code> with your real support email before publishing.</p>
+      <div class="links">
+        <a class="btn btn-primary" href="mailto:2384449327@qq.com">Email Support</a>
+        <a class="btn btn-secondary" href="./privacy.html">Privacy Policy</a>
+        <a class="btn btn-secondary" href="./terms.html">Terms of Use</a>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 CueLock. All data stays encrypted on your device.
+    </footer>
+  </main>
+</body>
+</html>
