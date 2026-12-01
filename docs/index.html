@@ -3,118 +3,873 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CueLock — Zero-Cloud Private AI Vault</title>
+  <title>CueLock — Zero-Cloud Private AI Vault for iOS</title>
+  <meta name="description" content="Too messy for 1Password, too sensitive for Apple Notes. Drop friends' mailing addresses, gate PINs, passports, bank cards &amp; Wi-Fi once — your own AI structures and recalls them locally in 0.1s with AES-256 encryption." />
+  <meta name="apple-itunes-app" content="app-id=6840474850" />
+  <meta name="theme-color" content="#0e0b1f" />
+  <link rel="icon" type="image/png" href="./assets/app-icon.png" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CueLock — Zero-Cloud Private AI Vault for iOS" />
+  <meta property="og:description" content="Drop anything once. Recall in 0.1s locally. On-device AES-256 encryption, semantic recall, local secret redaction, BYOK (Gemini / Groq / DeepSeek / Ollama). 1st month free, then $0.99/mo." />
+  <meta property="og:image" content="./assets/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CueLock — Zero-Cloud Private AI Vault for iOS" />
+  <meta name="twitter:description" content="Too messy for 1Password, too sensitive for Apple Notes. Local AES-256 + semantic recall + on-device secret redaction + BYOK / Ollama. 1st month free." />
+  <meta name="twitter:image" content="./assets/og-preview.png" />
+
   <style>
     :root {
-      --bg: #f7f7fd;
-      --card: #ffffff;
-      --ink: #12111d;
-      --muted: #65637a;
-      --brand: #635bff;
-      --brand-2: #8a64ff;
-      --border: rgba(99, 91, 255, 0.14);
+      --bg: #0c091a;
+      --bg-elevated: #15112a;
+      --card: rgba(255, 255, 255, 0.045);
+      --card-hover: rgba(255, 255, 255, 0.08);
+      --ink: #f6f5ff;
+      --muted: #b0accb;
+      --brand: #6c63ff;
+      --brand-2: #9b7dff;
+      --green: #4ade80;
+      --border: rgba(168, 158, 255, 0.18);
+      --radius: 22px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; color-scheme: dark; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top right, rgba(99,91,255,0.12), transparent 42%), var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(900px 520px at 15% -5%, rgba(108, 99, 255, 0.28), transparent 60%),
+        radial-gradient(760px 460px at 90% 10%, rgba(155, 125, 255, 0.18), transparent 55%),
+        var(--bg);
       color: var(--ink);
-      line-height: 1.65;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 860px; margin: 0 auto; padding: 56px 24px 72px; }
-    .badge {
-      display: inline-block;
-      padding: 6px 14px;
+    a { color: inherit; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+    /* Navbar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(12, 9, 26, 0.78);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      box-shadow: 0 6px 18px rgba(108, 99, 255, 0.35);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    .nav-links a { text-decoration: none; transition: color 0.15s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-btn {
+      padding: 7px 13px;
       border-radius: 999px;
-      background: rgba(99, 91, 255, 0.12);
-      color: var(--brand);
-      font-weight: 600;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink);
       font-size: 13px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
     }
-    h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px; }
-    .lead { font-size: 18px; color: var(--muted); max-width: 660px; margin-bottom: 36px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-bottom: 40px; }
-    .card {
+    .lang-btn:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(168, 158, 255, 0.45); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: #fff !important;
+      font-weight: 600;
+      font-size: 13.5px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(108, 99, 255, 0.35);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 10px 28px rgba(108, 99, 255, 0.48); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 36px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: rgba(108, 99, 255, 0.16);
+      border: 1px solid rgba(155, 125, 255, 0.35);
+      color: #d6d0ff;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 22px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+    h1 {
+      font-size: clamp(34px, 5.4vw, 60px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      max-width: 860px;
+      margin: 0 auto 20px;
+    }
+    .grad-text {
+      background: linear-gradient(135deg, #ffffff 15%, #b9aeff 60%, #8f84ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .lead {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 auto 30px;
+    }
+
+    /* CTA row */
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .appstore-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 26px;
+      border-radius: 15px;
+      background: #ffffff;
+      color: #0e0b1f;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 14px 36px rgba(108, 99, 255, 0.32);
+      transition: transform 0.16s, box-shadow 0.16s;
+    }
+    .appstore-btn:hover { transform: translateY(-2px); box-shadow: 0 18px 44px rgba(108, 99, 255, 0.45); }
+    .appstore-btn svg { width: 26px; height: 26px; flex-shrink: 0; }
+    .appstore-text { text-align: left; line-height: 1.15; }
+    .appstore-small { display: block; font-size: 11px; font-weight: 600; opacity: 0.72; }
+    .appstore-big { display: block; font-size: 19px; letter-spacing: -0.02em; }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 15px 22px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: background 0.15s;
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.09); }
+
+    .trust-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 22px;
+      font-size: 13.5px;
+      color: #c7c3e4;
+      margin-bottom: 42px;
+    }
+    .trust-bar span { display: inline-flex; align-items: center; gap: 6px; }
+    .check { color: var(--green); font-weight: 700; }
+
+    /* Showcase image */
+    .showcase {
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid rgba(168, 158, 255, 0.24);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+      background: #120e26;
+      margin-bottom: 64px;
+    }
+    .showcase img { display: block; width: 100%; height: auto; }
+
+    /* Sections */
+    section.block { padding: 36px 0 56px; }
+    .section-head { text-align: center; margin-bottom: 36px; }
+    .section-head h2 {
+      font-size: clamp(26px, 3.6vw, 38px);
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+    .section-head p { color: var(--muted); max-width: 660px; margin: 0 auto; font-size: 16px; }
+
+    /* 8 Pain-Point Case Gallery */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .case-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 22px;
-      box-shadow: 0 10px 30px rgba(18, 17, 29, 0.04);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .card h3 { font-size: 17px; margin-bottom: 8px; }
-    .card p { font-size: 14.5px; color: var(--muted); }
+    .case-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(168, 158, 255, 0.5);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+    }
+    .case-thumb {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: #120e26;
+      overflow: hidden;
+    }
+    .case-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .case-card:hover .case-thumb img { transform: scale(1.025); }
+    .case-zoom {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(12, 9, 26, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+    }
+    .case-meta {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .case-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #b7adff;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .case-meta h3 { font-size: 16.5px; line-height: 1.3; letter-spacing: -0.01em; }
+    .case-meta p { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+
+    /* Native <dialog> Lightbox */
+    dialog.lightbox {
+      margin: auto;
+      padding: 0;
+      border: none;
+      background: transparent;
+      max-width: min(94vw, 620px);
+      max-height: 94vh;
+      overflow: visible;
+      color: var(--ink);
+    }
+    dialog.lightbox::backdrop {
+      background: rgba(6, 4, 15, 0.84);
+      backdrop-filter: blur(10px);
+    }
+    .lb-wrap {
+      position: relative;
+      background: #141028;
+      border: 1px solid rgba(168, 158, 255, 0.32);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75);
+    }
+    .lb-img {
+      display: block;
+      width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 14px;
+    }
+    .lb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+    }
+    .lb-title { font-size: 14.5px; font-weight: 600; color: #e2dfff; }
+    .lb-btns { display: flex; gap: 8px; }
+    .lb-btn {
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lb-btn:hover { background: rgba(255, 255, 255, 0.16); }
+
+    /* 3-Step BYOK */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      transition: background 0.16s, border-color 0.16s;
+    }
+    .card:hover { background: var(--card-hover); border-color: rgba(168, 158, 255, 0.34); }
+    .card-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #b7adff;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+    .card h3 { font-size: 19px; margin-bottom: 10px; letter-spacing: -0.01em; }
+    .card p { font-size: 14.8px; color: var(--muted); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+      background: rgba(108, 99, 255, 0.18);
+      color: #dfd9ff;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .price-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .price-card.featured {
+      background: linear-gradient(160deg, rgba(108, 99, 255, 0.22), rgba(21, 17, 42, 0.92));
+      border-color: rgba(155, 125, 255, 0.55);
+      box-shadow: 0 18px 44px rgba(108, 99, 255, 0.2);
+    }
+    .price-val { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; }
+    .price-val span { font-size: 15px; font-weight: 500; color: var(--muted); }
+    .guarantee {
+      background: rgba(74, 222, 128, 0.08);
+      border: 1px solid rgba(74, 222, 128, 0.28);
+      border-radius: 18px;
+      padding: 18px 22px;
+      color: #d7fbe3;
+      font-size: 14.8px;
+      text-align: center;
+    }
+
+    /* Support */
     .support {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 28px;
-      margin-bottom: 28px;
+      border-radius: 24px;
+      padding: 32px;
+      margin-top: 12px;
     }
-    .support h2 { font-size: 22px; margin-bottom: 12px; }
-    .support p { color: var(--muted); margin-bottom: 12px; }
-    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
-    .btn {
+    .support h2 { font-size: 24px; margin-bottom: 14px; }
+    .support p { color: var(--muted); margin-bottom: 12px; font-size: 15px; }
+    .support-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    .pill-btn {
       display: inline-block;
-      padding: 11px 18px;
+      padding: 10px 18px;
       border-radius: 999px;
       text-decoration: none;
       font-weight: 600;
       font-size: 14px;
     }
-    .btn-primary { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; }
-    .btn-secondary { background: rgba(99, 91, 255, 0.10); color: var(--brand); }
-    footer { color: var(--muted); font-size: 13px; margin-top: 28px; }
+    .pill-primary { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; }
+    .pill-secondary { background: rgba(255, 255, 255, 0.08); color: var(--ink); border: 1px solid var(--border); }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+      padding: 40px 0 56px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      margin-top: 48px;
+    }
+    @media (max-width: 780px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 44px; }
+    }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <span class="badge">CueLock · Zero-Cloud Private AI Vault</span>
-    <h1>Drop anything once.<br />Retrieve it instantly — 100% private.</h1>
-    <p class="lead">
-      More than IDs &amp; passwords — CueLock organizes friends' mailing addresses, door PINs, parking spots, appliance models, Wi-Fi codes, bank cards, passports, and tax IDs inside an on-device AES-256 encrypted vault. Drop once, retrieve anytime — zero accounts, zero cloud servers.
-    </p>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <img src="./assets/app-icon.png" alt="CueLock App Icon" />
+        <span>CueLock</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#cases" data-i18n="navCases">Pain Points</a>
+        <a href="#byok" data-i18n="navByok">30s AI Setup</a>
+        <a href="#pricing" data-i18n="navPricing">Pricing</a>
+        <a href="#support" data-i18n="navSupport">Support</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">中文</button>
+        <a class="nav-cta" href="https://apps.apple.com/app/cuelock/id6840474850" target="_blank" rel="noopener" data-i18n="navCta">Download iOS ↗</a>
+      </div>
+    </div>
+  </header>
 
-    <section class="grid">
-      <div class="card">
-        <h3>Every Life Snippet &amp; Document</h3>
-        <p>Save a friend's shipping address, gate code, or quick memo just as easily as a passport or bank card. Multimodal AI extracts structured, one-tap copyable fields automatically.</p>
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">
+        <span class="dot"></span>
+        <span data-i18n="eyebrow">Now Live on the iOS App Store · 5 Languages Built In</span>
       </div>
-      <div class="card">
-        <h3>Zero-Login &amp; Zero-Cloud</h3>
-        <p>All records and photos stay encrypted on your device (AES-256-GCM + Apple Keychain). Sensitive values are redacted locally before cloud queries.</p>
+      <h1><span class="grad-text" data-i18n="heroTitle">Drop anything once.<br />Recall locally in 0.1s.</span></h1>
+      <p class="lead" data-i18n="heroLead">
+        Too messy for 1Password. Too sensitive for Apple Notes. CueLock is your zero-login, zero-cloud personal AI vault — drop friends' mailing addresses, gate PINs, passports, bank cards, and tax IDs inside an on-device AES-256 vault powered by your own AI key.
+      </p>
+
+      <div class="cta-row">
+        <a class="appstore-btn" href="https://apps.apple.com/app/cuelock/id6840474850" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
+          </svg>
+          <span class="appstore-text">
+            <span class="appstore-small" data-i18n="storeSmall">Download on the</span>
+            <span class="appstore-big">App Store</span>
+          </span>
+        </a>
+        <a class="btn-ghost" href="#cases" data-i18n="heroSecondary">Explore 8 Real Pain Points ↓</a>
       </div>
-      <div class="card">
-        <h3>Bring Your Own AI (BYOK)</h3>
-        <p>Connect directly to DeepSeek, Gemini, Groq, OpenAI, Claude, OpenRouter, or self-hosted Ollama over LAN — pay only your provider's API rate.</p>
+
+      <div class="trust-bar">
+        <span><strong class="check">✓</strong> <span data-i18n="trust1">Zero Login &amp; Zero Cloud</span></span>
+        <span><strong class="check">✓</strong> <span data-i18n="trust2">Semantic Recall ("Mother" → "Mom")</span></span>
+        <span><strong class="check">✓</strong> <span data-i18n="trust3">On-Device Secret Redaction</span></span>
+        <span><strong class="check">✓</strong> <span data-i18n="trust4">1st Month Free · $0.99/mo</span></span>
       </div>
-      <div class="card">
-        <h3>Offline Access Forever</h3>
-        <p>Already stored  items remain permanently viewable, searchable offline, copyable, and exportable via encrypted <code>.cuelock</code> cross-platform backups.</p>
+
+      <div class="showcase">
+        <img src="./assets/showcase-grid.png" alt="CueLock iOS screenshots showing natural-language AI recall, bank card vision extraction, offline encrypted vault, and BYOK model settings" decoding="async" />
+      </div>
+    </section>
+
+    <!-- 8 Real-World Pain Points Solved -->
+    <section class="block" id="cases">
+      <div class="section-head">
+        <h2 data-i18n="casesTitle">8 everyday pain points — solved locally</h2>
+        <p data-i18n="casesLead">Click any poster to inspect full-screen. Built for the real moments when password managers feel too rigid and cloud notes feel too risky.</p>
+      </div>
+      <div class="cases-grid" id="casesGrid"></div>
+    </section>
+
+    <section class="block" id="byok">
+      <div class="section-head">
+        <h2 data-i18n="byokTitle">Start in 30 seconds with a free AI key</h2>
+        <p data-i18n="byokLead">No credit card needed. CueLock highlights free-tier providers first and auto-detects key prefixes on paste.</p>
+      </div>
+      <div class="steps">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3 data-i18n="step1Title">Open Settings → AI Models</h3>
+          <p data-i18n="step1Body">Pick a free-tier provider like <strong>Google Gemini</strong> or <strong>Groq</strong> (or point to your local <strong>Ollama</strong> LAN URL).</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3 data-i18n="step2Title">Tap “Get Free Key ↗” &amp; Paste</h3>
+          <p data-i18n="step2Body">Copy your API key and tap <strong>Paste</strong>. CueLock detects the provider automatically and stores the key strictly inside hardware Apple Keychain.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3 data-i18n="step3Title">Drop Anything &amp; Ask Anytime</h3>
+          <p data-i18n="step3Body">Snap a card, speak a note, or ask <em>"What's Mom's shipping address?"</em> — instant 0.1s semantic recall with 1-tap copy.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="pricing">
+      <div class="section-head">
+        <h2 data-i18n="pricingTitle">Simple, honest pricing — no $20/mo AI tax</h2>
+        <p data-i18n="pricingLead">Start with a full 1-month free trial of CueLock Pro. Cancel anytime in Apple Settings.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card featured">
+          <span class="card-tag" data-i18n="p1Tag">Most Popular · 1st Month Free</span>
+          <h3 data-i18n="p1Name">Monthly</h3>
+          <div class="price-val">$0.99 <span data-i18n="p1Unit">/ month</span></div>
+          <p style="color: var(--muted); font-size: 14.5px;" data-i18n="p1Desc">Full AI text structuring, vision card/ID extraction, voice capture &amp; semantic recall.</p>
+        </div>
+        <div class="price-card">
+          <span class="card-tag" data-i18n="p2Tag">Save 16%</span>
+          <h3 data-i18n="p2Name">Annual</h3>
+          <div class="price-val">$9.99 <span data-i18n="p2Unit">/ year</span></div>
+          <p style="color: var(--muted); font-size: 14.5px;" data-i18n="p2Desc">Less than $0.84/month for unlimited BYOK multimodal capture &amp; recall.</p>
+        </div>
+        <div class="price-card">
+          <span class="card-tag" data-i18n="p3Tag">One-Time Unlock</span>
+          <h3 data-i18n="p3Name">Lifetime</h3>
+          <div class="price-val">$99.99 <span data-i18n="p3Unit">once</span></div>
+          <p style="color: var(--muted); font-size: 14.5px;" data-i18n="p3Desc">Pay once, unlock CueLock Pro permanently with zero recurring bills.</p>
+        </div>
+      </div>
+      <div class="guarantee" data-i18n="guarantee">
+        <strong>Your Data Is Never Held Hostage:</strong> Even if you never subscribe or later cancel, every record already in your vault stays permanently readable, offline-searchable, copyable, and exportable via encrypted <code>.cuelock</code> backups.
       </div>
     </section>
 
     <section class="support" id="support">
-      <h2>Support &amp; FAQ</h2>
-      <p><strong>Need help configuring an AI model or restoring a purchase?</strong></p>
-      <p>
+      <h2 data-i18n="supportTitle">Support &amp; FAQ</h2>
+      <p data-i18n="supportLead"><strong>Need help configuring an AI model, local Ollama, or restoring a purchase?</strong></p>
+      <p data-i18n="supportList">
         • <strong>Restore Pro Subscription:</strong> Open CueLock → Settings → CueLock Pro → Tap <em>Restore Purchases</em>.<br />
+        • <strong>Redeem Offer Code:</strong> Open CueLock → Settings → CueLock Pro → Tap <em>Redeem Code</em>.<br />
         • <strong>AI Model Setup:</strong> Open Settings → AI Models → Add or select a provider (Groq, Gemini, DeepSeek, OpenAI, Anthropic, or Ollama) and tap <em>Test Connection</em>.<br />
         • <strong>Encrypted Device Migration:</strong> Export a passphrase-protected <code>.cuelock</code> backup in Settings and import it on iOS or Android.
       </p>
-      <p><strong>Contact Developer:</strong> Replace <code>2384449327@qq.com</code> with your real support email before publishing.</p>
-      <div class="links">
-        <a class="btn btn-primary" href="mailto:2384449327@qq.com">Email Support</a>
-        <a class="btn btn-secondary" href="privacy.html">Privacy Policy</a>
-        <a class="btn btn-secondary" href="terms.html">Terms of Use</a>
+      <p><strong data-i18n="contactLbl">Contact Developer:</strong> <a href="mailto:2384449327@qq.com">2384449327@qq.com</a></p>
+      <div class="support-links">
+        <a class="pill-btn pill-primary" href="https://apps.apple.com/app/cuelock/id6840474850" target="_blank" rel="noopener" data-i18n="btnDownload">Download on App Store</a>
+        <a class="pill-btn pill-secondary" href="mailto:2384449327@qq.com" data-i18n="btnEmail">Email Support</a>
+        <a class="pill-btn pill-secondary" href="./privacy.html" data-i18n="btnPrivacy">Privacy Policy</a>
+        <a class="pill-btn pill-secondary" href="./terms.html" data-i18n="btnTerms">Terms of Use</a>
       </div>
     </section>
 
     <footer>
-      © 2026 CueLock. All data stays encrypted on your device.
+      © 2026 CueLock · Zero-Cloud Private AI Vault · All data stays encrypted on your device.
     </footer>
   </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Case study poster preview">
+    <div class="lb-wrap">
+      <img class="lb-img" id="lbImg" src="" alt="" />
+      <div class="lb-bar">
+        <span class="lb-title" id="lbTitle"></span>
+        <div class="lb-btns">
+          <button class="lb-btn" id="lbPrev" type="button">←</button>
+          <button class="lb-btn" id="lbNext" type="button">→</button>
+          <button class="lb-btn" id="lbClose" type="button">✕</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const CASES = [
+      {
+        file: "01_scattered_snippets.webp",
+        en: { num: "01 · Scattered Info", title: "Too Messy for 1Password. Too Private for Notes.", desc: "Unify friends' addresses, gate PINs, passports, bank cards & tax IDs in one encrypted local vault." },
+        zh: { num: "01 · 终结碎片散落", title: "重要碎片信息不再散落微信、相册与备忘录", desc: "朋友地址、门禁车位、护照银行卡与税号统一收进本地 AES-256 加密信息匣。" }
+      },
+      {
+        file: "02_auto_structuring.webp",
+        en: { num: "02 · Auto Structuring", title: "Drop Messy Text or Photos → 1-Tap Cards", desc: "Snap a bank card or paste raw text — AI extracts labeled, masked, 1-tap copyable fields automatically." },
+        zh: { num: "02 · 自动结构化提取", title: "拍张照或丢段乱文字，AI 自动整理成卡片", desc: "告别手动填 10 个表单：自动提取卡号、税号与地址并掩码保护，一键精准复制。" }
+      },
+      {
+        file: "03_semantic_recall.webp",
+        en: { num: "03 · Semantic Recall", title: "Saved 'Mother'. Ask 'Mom' — Found in 0.1s.", desc: "No exact-keyword guessing. Ask naturally using everyday synonyms and recall the right card instantly." },
+        zh: { num: "03 · 语义级模糊召回", title: "存的是「母亲」，问「妈妈」照样 0.1 秒查到", desc: "彻底摆脱死认字眼：存公司税号问开票抬头、存母亲问妈妈，语义理解瞬间命中。" }
+      },
+      {
+        file: "04_on_device_redaction.webp",
+        en: { num: "04 · On-Device Redaction", title: "Use Cloud AI. Never Leak Raw Secrets.", desc: "Secrets are swapped locally with {{VAULT_SECRET_1}} before any cloud AI call and restored on-device." },
+        zh: { num: "04 · 端侧敏感脱敏", title: "享受云端 AI 问答，敏感明文绝不裸奔出手机", desc: "发送前本机替换为安全占位符，回答返回后在端侧还原，云端全程未见明文。" }
+      },
+      {
+        file: "05_zero_cloud_vault.webp",
+        en: { num: "05 · Zero Cloud", title: "Zero Login. Zero Servers. Strictly On-Device.", desc: "0 accounts, 0 KB uploaded to developer clouds. AES-256 + Apple Keychain + Face ID & blur shield." },
+        zh: { num: "05 · 零云端零账号", title: "不注册、不登录、不上云，100% 锁在手机本地", desc: "无开发者后端服务器，文字与原图由 AES-256 + Keychain + Face ID 硬件级守护。" }
+      },
+      {
+        file: "06_byok_local_ollama.webp",
+        en: { num: "06 · BYOK + Ollama", title: "Ditch the $20/mo AI Tax. Use Free Keys or LAN AI.", desc: "Connect free Gemini / Groq keys in 30s, or self-hosted Ollama / LM Studio over your home LAN." },
+        zh: { num: "06 · 自带 AI + 本地 Ollama", title: "拒绝 $20/月 AI 溢价，免费 Key 与本地模型随便接", desc: "30 秒接免费 Gemini / Groq，支持 DeepSeek 与局域网 Ollama，不赚一分 Token 差价。" }
+      },
+      {
+        file: "07_anti_hostage.webp",
+        en: { num: "07 · Anti-Hostage", title: "Cancel Anytime. Keep Your Data Forever.", desc: "$0.99/mo (1st month free). Stored records stay readable, offline-searchable & .cuelock exportable forever." },
+        zh: { num: "07 · 拒绝订阅绑架", title: "首月免费 · $0.99/月，退订后数据永远归你", desc: "即使取消订阅，已存记录永久可读、离线秒搜，支持 .cuelock 跨端（iOS/Android）加密换机。" }
+      },
+      {
+        file: "08_voice_offline_capture.webp",
+        en: { num: "08 · Voice & Offline", title: "Hands Full? Speak. No Signal? Still Instant.", desc: "Hold to speak for 3s capture in 5 languages; search your entire encrypted vault 100% offline in 0.1s." },
+        zh: { num: "08 · 语音速记 & 离线秒查", title: "单手按住说话 3 秒入匣，地库/飞机没网照样秒查", desc: "支持 5 语种长按语音录入自动建卡；断网飞行模式纯离线 0.1 秒秒搜一键复制。" }
+      }
+    ];
+
+    const I18N = {
+      en: {
+        toggle: "中文",
+        zoom: "Inspect ↗",
+        navCases: "Pain Points",
+        navByok: "30s AI Setup",
+        navPricing: "Pricing",
+        navSupport: "Support",
+        navCta: "Download iOS ↗",
+        eyebrow: "Now Live on the iOS App Store · 5 Languages Built In",
+        heroTitle: "Drop anything once.<br />Recall locally in 0.1s.",
+        heroLead: "Too messy for 1Password. Too sensitive for Apple Notes. CueLock is your zero-login, zero-cloud personal AI vault — drop friends' mailing addresses, gate PINs, passports, bank cards, and tax IDs inside an on-device AES-256 vault powered by your own AI key.",
+        storeSmall: "Download on the",
+        heroSecondary: "Explore 8 Real Pain Points ↓",
+        trust1: "Zero Login & Zero Cloud",
+        trust2: "Semantic Recall (\"Mother\" → \"Mom\")",
+        trust3: "On-Device Secret Redaction",
+        trust4: "1st Month Free · $0.99/mo",
+        casesTitle: "8 everyday pain points — solved locally",
+        casesLead: "Click any poster to inspect full-screen. Built for the real moments when password managers feel too rigid and cloud notes feel too risky.",
+        byokTitle: "Start in 30 seconds with a free AI key",
+        byokLead: "No credit card needed. CueLock highlights free-tier providers first and auto-detects key prefixes on paste.",
+        step1Title: "Open Settings → AI Models",
+        step1Body: "Pick a free-tier provider like <strong>Google Gemini</strong> or <strong>Groq</strong> (or point to your local <strong>Ollama</strong> LAN URL).",
+        step2Title: "Tap “Get Free Key ↗” & Paste",
+        step2Body: "Copy your API key and tap <strong>Paste</strong>. CueLock detects the provider automatically and stores the key strictly inside hardware Apple Keychain.",
+        step3Title: "Drop Anything & Ask Anytime",
+        step3Body: "Snap a card, speak a note, or ask <em>\"What's Mom's shipping address?\"</em> — instant 0.1s semantic recall with 1-tap copy.",
+        pricingTitle: "Simple, honest pricing — no $20/mo AI tax",
+        pricingLead: "Start with a full 1-month free trial of CueLock Pro. Cancel anytime in Apple Settings.",
+        p1Tag: "Most Popular · 1st Month Free",
+        p1Name: "Monthly",
+        p1Unit: "/ month",
+        p1Desc: "Full AI text structuring, vision card/ID extraction, voice capture & semantic recall.",
+        p2Tag: "Save 16%",
+        p2Name: "Annual",
+        p2Unit: "/ year",
+        p2Desc: "Less than $0.84/month for unlimited BYOK multimodal capture & recall.",
+        p3Tag: "One-Time Unlock",
+        p3Name: "Lifetime",
+        p3Unit: "once",
+        p3Desc: "Pay once, unlock CueLock Pro permanently with zero recurring bills.",
+        guarantee: "<strong>Your Data Is Never Held Hostage:</strong> Even if you never subscribe or later cancel, every record already in your vault stays permanently readable, offline-searchable, copyable, and exportable via encrypted <code>.cuelock</code> backups.",
+        supportTitle: "Support & FAQ",
+        supportLead: "<strong>Need help configuring an AI model, local Ollama, or restoring a purchase?</strong>",
+        supportList: "• <strong>Restore Pro Subscription:</strong> Open CueLock → Settings → CueLock Pro → Tap <em>Restore Purchases</em>.<br />• <strong>Redeem Offer Code:</strong> Open CueLock → Settings → CueLock Pro → Tap <em>Redeem Code</em>.<br />• <strong>AI Model Setup:</strong> Open Settings → AI Models → Add or select a provider (Groq, Gemini, DeepSeek, OpenAI, Anthropic, or Ollama) and tap <em>Test Connection</em>.<br />• <strong>Encrypted Device Migration:</strong> Export a passphrase-protected <code>.cuelock</code> backup in Settings and import it on iOS or Android.",
+        contactLbl: "Contact Developer:",
+        btnDownload: "Download on App Store",
+        btnEmail: "Email Support",
+        btnPrivacy: "Privacy Policy",
+        btnTerms: "Terms of Use"
+      },
+      zh: {
+        toggle: "EN",
+        zoom: "点击放大 ↗",
+        navCases: "8 大痛点案例",
+        navByok: "30 秒配免费 AI",
+        navPricing: "价格与承诺",
+        navSupport: "帮助与支持",
+        navCta: "App Store 下载 ↗",
+        eyebrow: "已上架海外区 iOS App Store · 原生支持 5 种语言",
+        heroTitle: "随手丢进去一次，<br />纯本地 0.1 秒随时查。",
+        heroLead: "放 1Password 太重，放备忘录和相册又乱又不安全。CueLock 是零注册、零云端的 AES-256 本机加密 AI 私人信息匣——朋友邮寄地址、门禁密码、车位号、护照、银行卡与税号，自带免费 AI 自动结构化整理与语义级秒查。",
+        storeSmall: "前往下载",
+        heroSecondary: "查看 8 大真实痛点案例 ↓",
+        trust1: "零登录 · 零云端服务器",
+        trust2: "语义级召回（存“母亲”搜“妈妈”）",
+        trust3: "端侧敏感脱敏 · 云端未见明文",
+        trust4: "首月免费 · $0.99/月不锁数据",
+        casesTitle: "8 个日常高频痛点 — 纯本地优雅解决",
+        casesLead: "点击任意海报可全屏放大预览。专为那些“既怕云端泄密、又懒得手动填表”的真实生活瞬间打造。",
+        byokTitle: "30 秒接入免费 AI Key，零门槛开用",
+        byokLead: "无需绑定信用卡。CueLock 优先引导免费模型额度，粘贴 Key 自动识别厂商前缀。",
+        step1Title: "打开 设置 → AI 模型",
+        step1Body: "选择提供免费额度的 <strong>Google Gemini</strong> 或 <strong>Groq</strong>（极客也可直连局域网 <strong>Ollama</strong>）。",
+        step2Title: "点「获取免费 Key ↗」并粘贴",
+        step2Body: "复制 API Key 后一键粘贴，系统自动识别厂商并将密钥安全锁进硬件 Apple Keychain。",
+        step3Title: "随手丢入，开口随时查",
+        step3Body: "拍银行卡、按住说话或随口提问<em>「发一下妈妈的收件地址」</em>——0.1 秒语义命中并一键复制。",
+        pricingTitle: "良心透明定价 — 拒绝 $20/月 AI 溢价",
+        pricingLead: "CueLock Pro 提供完整 1 个月免费试用，随时可在苹果设置中一键取消。",
+        p1Tag: "最受欢迎 · 首月免费",
+        p1Name: "月付订阅",
+        p1Unit: "/ 月",
+        p1Desc: "解锁全部多模态自动结构化提取、拍照识卡、语音录入与语义级智能召回。",
+        p2Tag: "立省 16%",
+        p2Name: "年付订阅",
+        p2Unit: "/ 年",
+        p2Desc: "折合不到 $0.84/月，畅享不限量 BYOK 多模态入匣与智能检索。",
+        p3Tag: "一次买断",
+        p3Name: "永久授权",
+        p3Unit: "买断",
+        p3Desc: "一次付费永久解锁 CueLock Pro，告别一切周期扣费。",
+        guarantee: "<strong>绝不绑架用户数据：</strong>即使从未订阅或日后取消订阅，你已存入本机的全部记录仍永久支持查看、纯离线搜索、一键复制与导出 <code>.cuelock</code> 跨端加密备份。",
+        supportTitle: "帮助与常见问题",
+        supportLead: "<strong>需要配置 AI 模型、连接局域网 Ollama 或恢复已购订阅？</strong>",
+        supportList: "• <strong>恢复订阅：</strong>打开 CueLock → 设置 → CueLock Pro → 点击 <em>恢复购买</em>。<br />• <strong>兑换优惠码：</strong>打开 CueLock → 设置 → CueLock Pro → 点击 <em>兑换码</em>。<br />• <strong>配置模型：</strong>设置 → AI 模型 → 选择 Groq / Gemini / DeepSeek / OpenAI / Claude 或 Ollama，点 <em>测试连接</em>。<br />• <strong>加密跨端换机：</strong>在设置中导出带口令保护的 <code>.cuelock</code> 加密备份包，支持 iOS 与 Android 无损互通。",
+        contactLbl: "联系开发者：",
+        btnDownload: "前往 App Store 下载",
+        btnEmail: "邮件联系支持",
+        btnPrivacy: "隐私政策",
+        btnTerms: "使用条款"
+      }
+    };
+
+    let currentLang = "en";
+    let activeIdx = 0;
+
+    const grid = document.getElementById("casesGrid");
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbTitle = document.getElementById("lbTitle");
+    const langBtn = document.getElementById("langToggle");
+
+    function renderAll() {
+      const dict = I18N[currentLang];
+      document.documentElement.lang = currentLang === "zh" ? "zh-Hans" : "en";
+      langBtn.textContent = dict.toggle;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+
+      grid.innerHTML = CASES.map((c, idx) => {
+        const item = c[currentLang];
+        const src = `./assets/cases/${currentLang}/${c.file}`;
+        return `
+          <article class="case-card" data-idx="${idx}" tabindex="0" role="button" aria-label="${item.title}">
+            <div class="case-thumb">
+              <img src="${src}" alt="${item.title}" loading="lazy" decoding="async" />
+              <span class="case-zoom">${dict.zoom}</span>
+            </div>
+            <div class="case-meta">
+              <span class="case-num">${item.num}</span>
+              <h3>${item.title}</h3>
+              <p>${item.desc}</p>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".case-card").forEach((card) => {
+        const open = () => openLightbox(Number(card.dataset.idx));
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+        });
+      });
+
+      if (lightbox.open) updateLightbox();
+    }
+
+    function updateLightbox() {
+      const c = CASES[activeIdx];
+      const item = c[currentLang];
+      lbImg.src = `./assets/cases/${currentLang}/${c.file}`;
+      lbImg.alt = item.title;
+      lbTitle.textContent = `${item.num} — ${item.title}`;
+    }
+
+    function openLightbox(idx) {
+      activeIdx = (idx + CASES.length) % CASES.length;
+      updateLightbox();
+      lightbox.showModal();
+    }
+
+    document.getElementById("lbPrev").addEventListener("click", () => {
+      activeIdx = (activeIdx - 1 + CASES.length) % CASES.length;
+      updateLightbox();
+    });
+    document.getElementById("lbNext").addEventListener("click", () => {
+      activeIdx = (activeIdx + 1) % CASES.length;
+      updateLightbox();
+    });
+    document.getElementById("lbClose").addEventListener("click", () => lightbox.close());
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.close();
+    });
+    window.addEventListener("keydown", (e) => {
+      if (!lightbox.open) return;
+      if (e.key === "ArrowLeft") { activeIdx = (activeIdx - 1 + CASES.length) % CASES.length; updateLightbox(); }
+      if (e.key === "ArrowRight") { activeIdx = (activeIdx + 1) % CASES.length; updateLightbox(); }
+    });
+
+    langBtn.addEventListener("click", () => {
+      currentLang = currentLang === "en" ? "zh" : "en";
+      renderAll();
+    });
+
+    renderAll();
+  </script>
 </body>
 </html>
