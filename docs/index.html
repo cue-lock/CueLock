@@ -12,7 +12,7 @@
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="CueLock — Zero-Cloud Private AI Vault for iOS" />
-  <meta property="og:description" content="Drop anything once. Recall in 0.1s locally. On-device AES-256 encryption, semantic recall, local secret redaction, BYOK (Gemini / Groq / DeepSeek / Ollama). 1st month free, then $0.99/mo." />
+  <meta property="og:description" content="Free up to 10 items · No account, no credit card. Local AES-256 encryption, on-device secret redaction, semantic recall, and BYOK (Gemini / Groq / Ollama). Pro from $0.99/mo." />
   <meta property="og:image" content="./assets/og-preview.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -20,7 +20,7 @@
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="CueLock — Zero-Cloud Private AI Vault for iOS" />
-  <meta name="twitter:description" content="Too messy for 1Password, too sensitive for Apple Notes. Local AES-256 + semantic recall + on-device secret redaction + BYOK / Ollama. 1st month free." />
+  <meta name="twitter:description" content="Free up to 10 items · No account, no credit card. Local AES-256 + on-device secret redaction + BYOK / local Ollama." />
   <meta name="twitter:image" content="./assets/og-preview.png" />
 
   <style>
@@ -219,6 +219,221 @@
     }
     .trust-bar span { display: inline-flex; align-items: center; gap: 6px; }
     .check { color: var(--green); font-weight: 700; }
+
+    /* Zero-risk free tier focal badge */
+    .free-focal {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(74, 222, 128, 0.16), rgba(108, 99, 255, 0.16));
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #dcfce7;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(74, 222, 128, 0.12);
+    }
+    .free-focal-tag {
+      background: var(--green);
+      color: #052e16;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Privacy Architecture: Zero-Cloud vs Cloud API Explainer */
+    .privacy-panel {
+      scroll-margin-top: 88px;
+      padding: 48px 40px;
+      border-radius: 30px;
+      background: linear-gradient(160deg, rgba(108, 99, 255, 0.12), rgba(16, 185, 129, 0.05) 55%, rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(168, 158, 255, 0.26);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.42);
+      margin-bottom: 76px;
+    }
+    .privacy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      color: #86efac;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin: 28px 0 24px;
+    }
+    .pipe-step {
+      background: rgba(11, 8, 24, 0.72);
+      border: 1px solid rgba(168, 158, 255, 0.22);
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pipe-step.is-redacted {
+      border-color: rgba(74, 222, 128, 0.42);
+      background: linear-gradient(165deg, rgba(16, 185, 129, 0.12), rgba(11, 8, 24, 0.8));
+    }
+    .pipe-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #e2dfff;
+    }
+    .pipe-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(108, 99, 255, 0.28);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .pipe-step.is-redacted .pipe-num { background: rgba(74, 222, 128, 0.24); color: #86efac; }
+    .pipe-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      line-height: 1.65;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #cbd5e1;
+      overflow-x: auto;
+    }
+    .tok-secret { color: #fda4af; font-weight: 600; }
+    .tok-mask {
+      color: #86efac;
+      background: rgba(74, 222, 128, 0.14);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .pipe-note { font-size: 13.8px; color: var(--muted); line-height: 1.55; }
+
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+    .mode-card {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 24px;
+    }
+    .mode-card.offline-card {
+      border-color: rgba(74, 222, 128, 0.36);
+      background: rgba(74, 222, 128, 0.06);
+    }
+    .mode-card h3 { font-size: 18px; margin-bottom: 8px; color: #fff; }
+    .mode-card p { font-size: 14.5px; color: var(--muted); line-height: 1.6; }
+
+    /* Native <details> Privacy FAQ Accordion */
+    .privacy-faq {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .privacy-faq-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #d6d0ff;
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
+    }
+    .privacy-faq details {
+      background: rgba(11, 8, 24, 0.65);
+      border: 1px solid rgba(168, 158, 255, 0.2);
+      border-radius: 16px;
+      transition: border-color 0.16s, background 0.16s;
+    }
+    .privacy-faq details[open] {
+      border-color: rgba(168, 158, 255, 0.44);
+      background: rgba(20, 16, 40, 0.85);
+    }
+    .privacy-faq summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      font-size: 15.2px;
+      font-weight: 600;
+      color: #f6f5ff;
+      cursor: pointer;
+    }
+    .privacy-faq summary::-webkit-details-marker { display: none; }
+    .privacy-faq summary::before {
+      content: "▾";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: rgba(108, 99, 255, 0.2);
+      color: #c4b5fd;
+      font-size: 13px;
+      flex-shrink: 0;
+      rotate: -90deg;
+    }
+    .privacy-faq details[open] > summary::before { rotate: 0deg; }
+    .privacy-faq details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+    .privacy-faq details:not([open])::details-content { block-size: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .privacy-faq summary::before { transition: rotate 0.2s ease; }
+      .privacy-faq details::details-content {
+        transition: block-size 0.28s ease-in-out, content-visibility 0.28s ease-in-out;
+        transition-behavior: allow-discrete;
+      }
+    }
+    .faq-body {
+      padding: 0 20px 18px 54px;
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .faq-body strong { color: #f1efff; }
+
+    /* Free Starter Pricing Card highlight */
+    .price-card.free-tier {
+      background: linear-gradient(160deg, rgba(74, 222, 128, 0.16), rgba(16, 24, 34, 0.92));
+      border-color: rgba(74, 222, 128, 0.52);
+      box-shadow: 0 18px 44px rgba(74, 222, 128, 0.14);
+    }
+    .price-card.free-tier .card-tag { color: #86efac; }
 
     /* Showcase image */
     .showcase {
@@ -614,6 +829,9 @@
       }
       .story-section.reverse .story-copy { order: 1; }
       .story-section.reverse .story-visual { order: 2; }
+      .pipeline-grid,
+      .modes-grid { grid-template-columns: 1fr; }
+      .privacy-panel { padding: 30px 20px; }
     }
     @media (max-width: 780px) {
       .nav-links { display: none; }
@@ -629,6 +847,7 @@
         <span>CueLock</span>
       </a>
       <nav class="nav-links">
+        <a href="#privacy-architecture" data-i18n="navPrivacy">Zero-Cloud vs. AI</a>
         <a href="#cases" data-i18n="navCases">8 Real Pain Points</a>
         <a href="#byok" data-i18n="navByok">30s AI Setup</a>
         <a href="#pricing" data-i18n="navPricing">Pricing</a>
@@ -652,6 +871,11 @@
         Too messy for 1Password. Too sensitive for Apple Notes. CueLock is your zero-login, zero-cloud personal AI vault — built for every real-life moment you need an address, gate PIN, passport, bank card, or tax ID without digging through five apps.
       </p>
 
+      <div class="free-focal">
+        <span class="free-focal-tag" data-i18n="freeTag">Zero Risk</span>
+        <span data-i18n="freeFocal">Free up to 10 items · No account, no credit card</span>
+      </div>
+
       <div class="cta-row">
         <a class="appstore-btn" href="https://apps.apple.com/app/cuelock/id6840474850" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -662,19 +886,96 @@
             <span class="appstore-big">App Store</span>
           </span>
         </a>
-        <a class="btn-ghost" href="#cases" data-i18n="heroSecondary">Read the 8 Real Stories ↓</a>
+        <a class="btn-ghost" href="#privacy-architecture" data-i18n="heroSecondary">How Zero-Cloud + AI Works ↓</a>
       </div>
 
       <div class="trust-bar">
-        <span><strong class="check">✓</strong> <span data-i18n="trust1">Zero Login &amp; Zero Cloud</span></span>
-        <span><strong class="check">✓</strong> <span data-i18n="trust2">Semantic Recall ("Mother" → "Mom")</span></span>
+        <span><strong class="check">✓</strong> <span data-i18n="trust1">Free up to 10 items · No credit card</span></span>
+        <span><strong class="check">✓</strong> <span data-i18n="trust2">Zero Login &amp; Zero Cloud Servers</span></span>
         <span><strong class="check">✓</strong> <span data-i18n="trust3">On-Device Secret Redaction</span></span>
-        <span><strong class="check">✓</strong> <span data-i18n="trust4">1st Month Free · $0.99/mo</span></span>
+        <span><strong class="check">✓</strong> <span data-i18n="trust4">100% Offline Mode with Ollama</span></span>
       </div>
 
       <div class="showcase">
         <img id="showcaseImg" src="./assets/showcase-grid.png" alt="CueLock iOS overview showing natural-language AI recall, bank card vision extraction, offline encrypted vault, and BYOK settings" decoding="async" />
       </div>
+    </section>
+
+    <!-- Head-on Privacy Architecture: Zero-Cloud vs. Cloud AI API -->
+    <section class="privacy-panel" id="privacy-architecture" aria-labelledby="privArchTitle">
+      <div class="section-head" style="margin-bottom: 24px;">
+        <div class="privacy-badge" data-i18n="privBadge">Privacy Architecture · Verified Transparency</div>
+        <h2 id="privArchTitle" data-i18n="privTitle">Wait — “Zero-Cloud” with Gemini or OpenAI? Here’s how.</h2>
+        <p data-i18n="privLead">Fair question. CueLock runs zero developer servers — your encrypted database and photos never leave your iPhone. When you opt into a cloud LLM for smart structuring or recall, two hard safeguards protect you:</p>
+      </div>
+
+      <div class="pipeline-grid">
+        <div class="pipe-step">
+          <div class="pipe-head">
+            <span class="pipe-num">1</span>
+            <span data-i18n="pipe1Title">Stored Locally (AES-256)</span>
+          </div>
+          <div class="pipe-code">
+            Passport: <span class="tok-secret">E84920174</span><br />
+            Card No.: <span class="tok-secret">4532 8910 3304 8429</span><br />
+            Door PIN: <span class="tok-secret">#4829*</span>
+          </div>
+          <p class="pipe-note" data-i18n="pipe1Note">Real numbers and original card photos live strictly inside your iPhone sandbox with Apple Keychain keys.</p>
+        </div>
+
+        <div class="pipe-step is-redacted">
+          <div class="pipe-head">
+            <span class="pipe-num">2</span>
+            <span data-i18n="pipe2Title">Redacted Before Leaving Device</span>
+          </div>
+          <div class="pipe-code">
+            Passport: <span class="tok-mask">{{VAULT_SECRET_1}}</span><br />
+            Card No.: <span class="tok-mask">{{VAULT_SECRET_2}}</span><br />
+            Door PIN: <span class="tok-mask">{{VAULT_SECRET_3}}</span>
+          </div>
+          <p class="pipe-note" data-i18n="pipe2Note">Before any cloud LLM request, sensitive values are replaced locally with placeholders. The AI only ever sees the placeholder.</p>
+        </div>
+
+        <div class="pipe-step">
+          <div class="pipe-head">
+            <span class="pipe-num">3</span>
+            <span data-i18n="pipe3Title">Restored Strictly On-Device</span>
+          </div>
+          <div class="pipe-code">
+            Reply: <span class="tok-mask">{{VAULT_SECRET_1}}</span><br />
+            → iPhone restores: <span class="tok-secret">E84920174</span><br />
+            Badge: <span style="color:#4ade80;font-weight:700;">✓ Redacted in transit</span>
+          </div>
+          <p class="pipe-note" data-i18n="pipe3Note">CueLock maps the placeholder back to your real value locally in memory so you can copy it with one tap.</p>
+        </div>
+      </div>
+
+      <div class="modes-grid">
+        <div class="mode-card">
+          <h3 data-i18n="modeATitle">Option A · Cloud BYOK + Local Redaction</h3>
+          <p data-i18n="modeADesc">Use a free Gemini or Groq key (or DeepSeek / OpenAI / Claude). Traffic goes directly from your iPhone to your chosen provider with zero CueLock middleman server — and passwords, PINs, card numbers, and IDs are stripped locally first.</p>
+        </div>
+        <div class="mode-card offline-card">
+          <h3 data-i18n="modeBTitle">Option B · 100% Air-Gapped Local Ollama</h3>
+          <p data-i18n="modeBDesc">Don’t want a single byte leaving your home Wi-Fi? Point CueLock to your local <strong>Ollama</strong> or <strong>LM Studio</strong> server over LAN for 100% offline AI inference. Everyday vault browsing &amp; search also works with zero internet (airplane mode ready).</p>
+        </div>
+      </div>
+
+      <section class="privacy-faq" aria-labelledby="privacy-faq-heading">
+        <p class="privacy-faq-title" id="privacy-faq-heading" data-i18n="privFaqHeading">Technical Privacy FAQ</p>
+        <details open>
+          <summary data-i18n="faq1Q">Which exact fields are redacted locally before a cloud LLM call?</summary>
+          <div class="faq-body" data-i18n="faq1A">Any field marked sensitive — including <strong>passwords, door/gate PINs, bank &amp; credit card numbers, CVV/security codes, passport / national ID / SSN / tax numbers, API keys, and recovery codes</strong> — is swapped for opaque tokens like <code>{{VAULT_SECRET_1}}</code> on your iPhone before leaving the device.</div>
+        </details>
+        <details>
+          <summary data-i18n="faq2Q">Can I use CueLock 100% offline without Gemini, Groq, or OpenAI?</summary>
+          <div class="faq-body" data-i18n="faq2A"><strong>Yes.</strong> First, everyday vault lookup, browsing, copying, and encrypted <code>.cuelock</code> backup work <strong>100% offline</strong> with zero network calls. Second, for AI structuring and semantic Q&amp;A, you can connect CueLock to a self-hosted <strong>Ollama</strong> or <strong>LM Studio</strong> instance on your Mac or home NAS over LAN — zero external internet traffic ever.</div>
+        </details>
+        <details>
+          <summary data-i18n="faq3Q">Does CueLock proxy my API key or vault queries through your servers?</summary>
+          <div class="faq-body" data-i18n="faq3A"><strong>No — there is no CueLock backend server at all.</strong> Your API keys are stored strictly in Apple’s hardware-backed Keychain, and requests go straight from your iPhone to the endpoint URL you configured (you can even verify this with a local proxy or firewall).</div>
+        </details>
+      </section>
     </section>
 
     <!-- 8 Full-Width Empathy Story Blocks -->
@@ -727,19 +1028,25 @@
 
     <section class="block" id="pricing">
       <div class="section-head">
-        <h2 data-i18n="pricingTitle">Simple, honest pricing — no $20/mo AI tax</h2>
-        <p data-i18n="pricingLead">Start with a full 1-month free trial of CueLock Pro. Cancel anytime in Apple Settings.</p>
+        <h2 data-i18n="pricingTitle">Start free — no account, no credit card</h2>
+        <p data-i18n="pricingLead">Free up to 10 items with zero subscription wall. Only upgrade if you want unlimited items — still no $20/mo AI tax.</p>
       </div>
       <div class="pricing-grid">
+        <div class="price-card free-tier">
+          <span class="card-tag" data-i18n="p0Tag">Start Risk-Free · No Credit Card</span>
+          <h3 data-i18n="p0Name">Free Starter</h3>
+          <div class="price-val">$0 <span data-i18n="p0Unit">up to 10 items</span></div>
+          <p style="color: #d7fbe3; font-size: 14.5px;" data-i18n="p0Desc">No login, no Apple Pay trial trap. Full local AES-256 vault, offline search, and BYOK AI.</p>
+        </div>
         <div class="price-card featured">
-          <span class="card-tag" data-i18n="p1Tag">Most Popular · 1st Month Free</span>
-          <h3 data-i18n="p1Name">Monthly</h3>
+          <span class="card-tag" data-i18n="p1Tag">Unlimited · Most Popular</span>
+          <h3 data-i18n="p1Name">Pro Monthly</h3>
           <div class="price-val">$0.99 <span data-i18n="p1Unit">/ month</span></div>
-          <p style="color: var(--muted); font-size: 14.5px;" data-i18n="p1Desc">Full AI text structuring, vision card/ID extraction, voice capture &amp; semantic recall.</p>
+          <p style="color: var(--muted); font-size: 14.5px;" data-i18n="p1Desc">Unlimited vault items, AI text structuring, vision card/ID extraction, voice capture &amp; semantic recall.</p>
         </div>
         <div class="price-card">
           <span class="card-tag" data-i18n="p2Tag">Save 16%</span>
-          <h3 data-i18n="p2Name">Annual</h3>
+          <h3 data-i18n="p2Name">Pro Annual</h3>
           <div class="price-val">$9.99 <span data-i18n="p2Unit">/ year</span></div>
           <p style="color: var(--muted); font-size: 14.5px;" data-i18n="p2Desc">Less than $0.84/month for unlimited BYOK multimodal capture &amp; recall.</p>
         </div>
@@ -1009,25 +1316,25 @@
           beforeLabel: "What usually happens",
           before: "Cancel your subscription and suddenly your own records are read-locked or trapped in a proprietary cloud.",
           afterLabel: "With CueLock",
-          after: "Try it free for a month, then $0.99/mo. Even if you cancel or never pay a cent, everything you already saved stays readable, offline-searchable, copyable, and exportable forever.",
+          after: "Free up to 10 items with no account and no credit card. Need unlimited? Pro is $0.99/mo — and even if you cancel or never pay a cent, everything you already saved stays readable, offline-searchable, copyable, and exportable forever.",
           bullets: [
-            "<strong>Fair pricing:</strong> 1-month free trial, then $0.99/mo ($9.99/yr or $99.99 once for lifetime).",
-            "<strong>No lock-in:</strong> Subscription only covers new AI structuring and search — your vault is always yours.",
+            "<strong>Zero-risk free tier:</strong> Free up to 10 items (no Apple Pay trial wall); unlimited Pro from $0.99/mo ($9.99/yr or $99.99 lifetime).",
+            "<strong>No lock-in:</strong> Pro only unlocks unlimited items &amp; AI capture — your existing vault is always yours.",
             "<strong>Switch phones cleanly:</strong> Export a passphrase-encrypted .cuelock backup and restore it on iOS or Android."
           ]
         },
         zh: {
           pill: "07 退订不锁数据",
           kicker: "07 / 08 · 数据永远归你",
-          title: "首月免费、月付 $0.99。哪怕不续费了，你的东西也照样随便看。",
-          empathy: "最烦那种软件：辛辛苦苦存了大半年资料，哪天不想续费了，直接把你以前存的内容锁死，不让搜也不让导出；想换个安卓手机用，加密数据更是带不走。",
+          title: "免费存 10 条不用绑卡；升级仅 $0.99/月，退订也绝不锁数据。",
+          empathy: "最烦那种软件：刚下载就要绑 Apple Pay 开试听订阅，忘关就被扣费；辛辛苦苦存了大半年资料，哪天不想续费了，直接把历史记录锁死不让看也不让导出。",
           beforeLabel: "以前的坑",
-          before: "停了订阅就看不了自己的历史记录，拿用户数据逼着续费。",
+          before: "强制绑卡试用、忘关自动扣费；停了订阅就看不了自己的历史记录。",
           afterLabel: "CueLock 的规矩",
-          after: "先免费用一个月，觉得顺手再付 $0.99/月（大概 7 块钱）。就算以后取消订阅，你已经存进去的所有卡片照样永久能看、能离线搜、能复制，还能随时打包带走。",
+          after: "无需注册、不用绑卡，免费就能存 10 条体验完整功能；想存无限条也仅 $0.99/月。就算以后取消订阅，已存入的所有卡片照样永久能看、能离线搜、能复制导出。",
           bullets: [
-            "<strong>定价实在：</strong>首月免费，之后月付 $0.99、年付 $9.99，或者 $99.99 一次买断。",
-            "<strong>绝不锁历史记录：</strong>订阅只管后续的 AI 整理和识图，存下来的东西永远是你自己的。",
+            "<strong>零风险起步：</strong>免费存 10 条（零绑卡）；无限条数月付 $0.99、年付 $9.99，或 $99.99 一次买断。",
+            "<strong>绝不锁历史记录：</strong>订阅只解锁无限容量与持续 AI 整理，存下来的东西永远是你自己的。",
             "<strong>换手机也方便：</strong>可以导出带口令加密的 .cuelock 备份文件，iPhone 和安卓都能直接导入恢复。"
           ]
         }
@@ -1072,6 +1379,7 @@
       en: {
         toggle: "中文",
         zoom: "View full poster ↗",
+        navPrivacy: "Zero-Cloud vs. AI",
         navCases: "8 Real Stories",
         navByok: "30s Setup",
         navPricing: "Pricing",
@@ -1080,16 +1388,38 @@
         eyebrow: "Now on the iOS App Store · 5 Languages",
         heroTitle: "Drop it once.<br />Find it in a second — privately.",
         heroLead: "A zero-login, on-device encrypted vault for the stuff that's too annoying for 1Password and too sensitive for Apple Notes — friends' addresses, gate codes, passports, bank cards, and tax IDs, organized by your own AI.",
+        freeTag: "Zero Risk",
+        freeFocal: "Free up to 10 items · No account, no credit card",
         storeSmall: "Download on the",
-        heroSecondary: "See the 8 everyday cases ↓",
-        trust1: "No Account, No Cloud",
-        trust2: "Saved \"Mother\", Ask \"Mom\"",
-        trust3: "Secrets Masked Before AI",
-        trust4: "1st Month Free · $0.99/mo",
+        heroSecondary: "How Zero-Cloud + AI Works ↓",
+        trust1: "Free up to 10 items · No credit card",
+        trust2: "Zero Login & Zero Cloud Servers",
+        trust3: "On-Device Secret Redaction",
+        trust4: "100% Offline Mode with Ollama",
+        privBadge: "Privacy Architecture · Verified Transparency",
+        privTitle: "Wait — “Zero-Cloud” with Gemini or OpenAI? Here’s how.",
+        privLead: "Fair question. CueLock runs zero developer servers — your encrypted database and photos never leave your iPhone. When you opt into a cloud LLM for smart structuring or recall, two hard safeguards protect you:",
+        pipe1Title: "Stored Locally (AES-256)",
+        pipe1Note: "Real numbers and original card photos live strictly inside your iPhone sandbox with Apple Keychain keys.",
+        pipe2Title: "Redacted Before Leaving Device",
+        pipe2Note: "Before any cloud LLM request, sensitive values are replaced locally with placeholders. The AI only ever sees the placeholder.",
+        pipe3Title: "Restored Strictly On-Device",
+        pipe3Note: "CueLock maps the placeholder back to your real value locally in memory so you can copy it with one tap.",
+        modeATitle: "Option A · Cloud BYOK + Local Redaction",
+        modeADesc: "Use a free Gemini or Groq key (or DeepSeek / OpenAI / Claude). Traffic goes directly from your iPhone to your chosen provider with zero CueLock middleman server — and passwords, PINs, card numbers, and IDs are stripped locally first.",
+        modeBTitle: "Option B · 100% Air-Gapped Local Ollama",
+        modeBDesc: "Don’t want a single byte leaving your home Wi-Fi? Point CueLock to your local <strong>Ollama</strong> or <strong>LM Studio</strong> server over LAN for 100% offline AI inference. Everyday vault browsing &amp; search also works with zero internet (airplane mode ready).",
+        privFaqHeading: "Technical Privacy FAQ",
+        faq1Q: "Which exact fields are redacted locally before a cloud LLM call?",
+        faq1A: "Any field marked sensitive — including <strong>passwords, door/gate PINs, bank &amp; credit card numbers, CVV/security codes, passport / national ID / SSN / tax numbers, API keys, and recovery codes</strong> — is swapped for opaque tokens like <code>{{VAULT_SECRET_1}}</code> on your iPhone before leaving the device.",
+        faq2Q: "Can I use CueLock 100% offline without Gemini, Groq, or OpenAI?",
+        faq2A: "<strong>Yes.</strong> First, everyday vault lookup, browsing, copying, and encrypted <code>.cuelock</code> backup work <strong>100% offline</strong> with zero network calls. Second, for AI structuring and semantic Q&amp;A, you can connect CueLock to a self-hosted <strong>Ollama</strong> or <strong>LM Studio</strong> instance on your Mac or home NAS over LAN — zero external internet traffic ever.",
+        faq3Q: "Does CueLock proxy my API key or vault queries through your servers?",
+        faq3A: "<strong>No — there is no CueLock backend server at all.</strong> Your API keys are stored strictly in Apple’s hardware-backed Keychain, and requests go straight from your iPhone to the endpoint URL you configured (you can even verify this with a local proxy or firewall).",
         casesTitle: "8 moments that made me build CueLock.",
         casesLead: "Nothing fancy or abstract — just eight real, annoying situations we all run into, and how CueLock handles each one quietly on your phone.",
-        midTitle: "Give it a try for a month — free.",
-        midDesc: "No account to create, no cloud syncing your private docs, and even if you cancel later, everything you saved stays yours to read and export.",
+        midTitle: "Start free with up to 10 items — no credit card required.",
+        midDesc: "No account to create, no Apple Pay trial trap, no cloud syncing your private docs. Upgrade only when you want unlimited items — and everything you saved stays yours forever.",
         byokTitle: "Up and running in 30 seconds (no credit card)",
         byokLead: "CueLock doesn't mark up AI tokens. Just paste a free Gemini or Groq key, or connect your own local Ollama.",
         step1Title: "Open Settings → AI Models",
@@ -1098,14 +1428,18 @@
         step2Body: "Copy your key and hit <strong>Paste</strong>. CueLock recognizes the provider and keeps the key locked in Apple Keychain.",
         step3Title: "Drop anything, ask anytime",
         step3Body: "Snap a bank card, speak a note, or ask <em>\"What's Mom's shipping address?\"</em> — one tap to copy.",
-        pricingTitle: "Simple pricing. No $20/mo AI tax.",
-        pricingLead: "Start with a free month of CueLock Pro. Cancel anytime in Apple Settings.",
-        p1Tag: "Most Popular · 1st Month Free",
-        p1Name: "Monthly",
+        pricingTitle: "Start free — no account, no credit card",
+        pricingLead: "Free up to 10 items with zero subscription wall. Upgrade only if you want unlimited items — still no $20/mo AI tax.",
+        p0Tag: "Start Risk-Free · No Credit Card",
+        p0Name: "Free Starter",
+        p0Unit: "up to 10 items",
+        p0Desc: "No login, no Apple Pay trial trap. Full local AES-256 vault, offline search, and BYOK AI.",
+        p1Tag: "Unlimited · Most Popular",
+        p1Name: "Pro Monthly",
         p1Unit: "/ month",
-        p1Desc: "AI structuring, photo card/ID reading, voice notes, and semantic search.",
+        p1Desc: "Unlimited items, AI text structuring, photo card/ID reading, voice notes, and semantic search.",
         p2Tag: "Save 16%",
-        p2Name: "Annual",
+        p2Name: "Pro Annual",
         p2Unit: "/ year",
         p2Desc: "Under $0.84/month for unlimited BYOK capture and recall.",
         p3Tag: "Pay Once",
@@ -1125,6 +1459,7 @@
       zh: {
         toggle: "EN",
         zoom: "点开看大图 ↗",
+        navPrivacy: "零云端原理",
         navCases: "8 个真实场景",
         navByok: "30 秒上手",
         navPricing: "价格与承诺",
@@ -1133,16 +1468,38 @@
         eyebrow: "已上架海外区 iOS App Store · 支持 5 种语言",
         heroTitle: "随手扔进去一次，<br />要找的时候立刻拿出来。",
         heroLead: "不用注册，也不上传云端。专门装那些「放 1Password 里嫌麻烦、放备忘录和相册又太乱不安全」的生活信息——朋友地址、门禁密码、护照、银行卡、发票抬头，接上你自己的 AI，随手记、随便问。",
+        freeTag: "零风险体验",
+        freeFocal: "免费存 10 条 · 无需注册，不用绑卡",
         storeSmall: "前往下载",
-        heroSecondary: "看看哪几个场景戳中了你 ↓",
-        trust1: "不注册 · 不上云",
-        trust2: "存“母亲”问“妈妈”也能查到",
+        heroSecondary: "零云端 + AI 怎么防泄密？↓",
+        trust1: "免费存 10 条 · 无需绑卡订阅",
+        trust2: "不注册 · 零开发者服务器",
         trust3: "发 AI 前手机本地先脱敏",
-        trust4: "首月免费 · $0.99/月不锁数据",
+        trust4: "支持局域网 Ollama 纯断网运行",
+        privBadge: "隐私架构 · 正面拆解零云端与 AI 信任",
+        privTitle: "等等：既然宣称「零云端」，为什么还要填云端 AI Key？",
+        privLead: "问得好。CueLock 没有任何开发者后端服务器，你的加密库和照片永远只存在本机。当你选择接入云端大模型做智能整理或语义召回时，有两道硬核防线：",
+        pipe1Title: "本机 AES-256 加密存储",
+        pipe1Note: "真实号码与证件原图全部锁在你的 iPhone 本地沙盒，密钥由苹果硬件 Keychain 托管。",
+        pipe2Title: "离开手机前本地先脱敏",
+        pipe2Note: "发起云端请求前，敏感数字与密码先在手机本地替换成占位符。云端大模型全程只见占位符。",
+        pipe3Title: "返回后严格在本机还原",
+        pipe3Note: "大模型返回占位符后，CueLock 在本机内存中瞬间还原真实值，点一下就能直接复制。",
+        modeATitle: "方案 A · 云端 BYOK + 本地脱敏",
+        modeADesc: "直接用免费额度的 Gemini / Groq（或 DeepSeek / OpenAI / Claude）。手机直连你配置的模型接口，零中转服务器；且所有密码、门禁、卡号、证件号在发出前先由本机脱敏替换。",
+        modeBTitle: "方案 B · 100% 纯断网本地 Ollama",
+        modeBDesc: "希望连一个字节都不出自家局域网？把 CueLock 直接连向你 Mac 或家庭 NAS 上的 <strong>Ollama / LM Studio</strong>，实现 100% 断网 AI 推理；日常浏览与搜索更是天然纯离线（飞行模式可用）。",
+        privFaqHeading: "极客隐私技术 FAQ",
+        faq1Q: "哪些具体字段会在离开设备前被本地脱敏，根本不发给 LLM？",
+        faq1A: "所有标记为敏感的字段——包括<strong>账号密码、门禁/PIN 码、银行卡与信用卡号、安全码 CVV、护照/身份证/税号/SSN、API Key 及恢复码</strong>——都会在离开 iPhone 前被本地替换为 <code>{{VAULT_SECRET_1}}</code> 等无意义占位符。",
+        faq2Q: "不填 Gemini、Groq 或 OpenAI，能 100% 纯离线使用吗？",
+        faq2A: "<strong>完全可以。</strong>首先，日常查看卡片、离线秒搜、一键复制和 <code>.cuelock</code> 加密导出都是 <strong>100% 纯离线</strong>的；其次，如果你需要 AI 自动整理与语义问答，可以直接连接自家局域网的 <strong>Ollama</strong> 或 <strong>LM Studio</strong>，全程零外网流量。",
+        faq3Q: "CueLock 会用自己的服务器中转我的 API Key 或查询记录吗？",
+        faq3A: "<strong>不会——CueLock 压根没有后端服务器。</strong>你的 API Key 只保存在苹果硬件 Keychain 中，网络请求由你的 iPhone 直连你填入的模型端点（欢迎用抓包工具或路由器防火墙自行验证）。",
         casesTitle: "我就是被这 8 件小事烦透了，才做了 CueLock。",
         casesLead: "没什么高大上的概念，都是平时生活里真会遇到的麻烦事。往下翻翻，你大概率至少遇到过一半。",
-        midTitle: "先免费试一个月，顺不顺手用了就知道",
-        midDesc: "不用注册账号，不用把隐私传上云。就算以后不续费了，你存进去的东西也永远能看、能搜、能导出。",
+        midTitle: "免费存 10 条，不用注册也不用绑卡",
+        midDesc: "不用填邮箱，没有“试用结束自动扣费”的绑卡套路，隐私也不上云。觉得好用再随时升级无限条数，已存数据永远归你。",
         byokTitle: "30 秒配好免费 AI，不用绑信用卡",
         byokLead: "不赚 Token 差价。直接贴一个免费额度的 Gemini 或 Groq Key，或者连你家里电脑上的 Ollama 就行。",
         step1Title: "打开 设置 → AI 模型",
@@ -1151,21 +1508,25 @@
         step2Body: "复制完 Key 点一下<strong>粘贴</strong>，App 会自动认出是哪家，并把 Key 存在苹果 Keychain 里。",
         step3Title: "随手记，随时问",
         step3Body: "拍张银行卡、按住说句话，或者问一句<em>「妈妈的快递地址是多少」</em>，出来直接点复制。",
-        pricingTitle: "简简单单的定价，不收 $20/月 AI 税",
-        pricingLead: "先免费试用 1 个月 CueLock Pro，不想用随时在苹果设置里关掉就行。",
-        p1Tag: "最常选 · 首月免费",
-        p1Name: "月付",
+        pricingTitle: "零门槛免费上手，不用绑卡、不收 $20/月 AI 税",
+        pricingLead: "免费版直接存 10 条，无需绑 Apple Pay 订阅。需要无限容量再按需升级。",
+        p0Tag: "零风险体验 · 不用绑卡",
+        p0Name: "免费版",
+        p0Unit: "免费存 10 条",
+        p0Desc: "无需注册登录，不绑支付方式。完整体验本机 AES-256 加密、离线秒搜与自带 AI。",
+        p1Tag: "无限条数 · 最常选",
+        p1Name: "Pro 月付",
         p1Unit: "/ 月",
-        p1Desc: "包含 AI 自动整理卡片、拍照识卡、语音录入和按意思模糊查找。",
+        p1Desc: "解锁无限条数、AI 自动整理卡片、拍照识卡、语音录入和按意思模糊查找。",
         p2Tag: "省 16%",
-        p2Name: "年付",
+        p2Name: "Pro 年付",
         p2Unit: "/ 年",
         p2Desc: "算下来每个月不到 $0.84，省心用一整年。",
         p3Tag: "一次买断",
         p3Name: "永久版",
         p3Unit: "买断",
         p3Desc: "付一次永久解锁，以后再也不用操心续费。",
-        guarantee: "<strong>不锁数据：</strong>哪怕没订阅或者以后退订了，你已经存进手机里的所有卡片，照样永远能看、能离线搜索、能复制，也能导出加密的 <code>.cuelock</code> 备份带走。",
+        guarantee: "<strong>不锁数据：</strong>哪怕一直用免费版或以后退订了，你已经存进手机里的所有卡片，照样永远能看、能离线搜索、能复制，也能导出加密的 <code>.cuelock</code> 备份带走。",
         supportTitle: "常见问题与联系",
         supportLead: "<strong>配模型、连本地 Ollama 或者恢复购买遇到问题？</strong>",
         supportList: "• <strong>恢复已购订阅：</strong>设置 → CueLock Pro → 点 <em>恢复购买</em>。<br />• <strong>使用优惠码：</strong>设置 → CueLock Pro → 点 <em>兑换码</em>。<br />• <strong>配置 AI 模型：</strong>设置 → AI 模型 → 选 Groq / Gemini / DeepSeek / OpenAI / Claude 或 Ollama，点一下 <em>测试连接</em>。<br />• <strong>换手机迁移：</strong>在设置里导出带口令加密的 <code>.cuelock</code> 备份文件，iPhone 和安卓都能直接导入。",
